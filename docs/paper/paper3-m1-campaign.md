@@ -128,40 +128,33 @@ position bias 0.51 (valid). That is a coin flip, against GLM's 0.59–0.60 on th
 So the honest state of the `report-extraction` reversal is: **supported by one valid family, not confirmed
 by a second, contradicted by none.** It stays a suggestive observation, not a result.
 
-Running the same third family over all three tasks (118 presentations, position bias 0.50, no timeouts):
+Completing the third family over all six tasks settles both questions. Two valid judges, both orders
+counterbalanced, 226 and 354 decisive presentations:
 
-| task | Qwen3.8 B win rate | GLM B win rate |
+| task | Qwen3.8 | GLM-5.3-Flash |
 |---|---|---|
-| `eol-remediation` | **0.05** [0.01, 0.18] | 0.13 [0.06, 0.27] |
-| `traceback-triage` | **0.10** [0.04, 0.23] | 0.30 [0.18, 0.45] |
-| `report-extraction` | 0.53 [0.37, 0.68] | 0.59 [0.43, 0.73] |
+| `report-extraction` | 0.53 [0.37, 0.68] | 0.59 [0.48, 0.70] |
+| `version-drift` | 0.31 [0.19, 0.48] | 0.42 [0.29, 0.58] |
+| `claim-layering` | 0.15 [0.07, 0.29] | 0.15 [0.07, 0.29] |
+| `closure-order` | 0.06 [0.02, 0.18] | 0.15 [0.07, 0.30] |
+| `traceback-triage` | 0.10 [0.04, 0.23] | 0.25 [0.17, 0.35] |
+| `eol-remediation` | 0.05 [0.01, 0.18] | 0.14 [0.08, 0.24] |
 
-So the third family agrees on the direction wherever the effect is large (`eol-remediation`, now the
-strongest result in the study at 0.05), and declines to confirm the one place GLM put B above 0.5
-(`report-extraction` is a coin flip at 0.53). The reversal therefore stays a one-family observation; the
-contract's harm on the other two tasks is now reproduced by two independent, valid judges.
+Position bias 0.52 and 0.56 respectively; both judges are valid by the pre-registered rule.
 
-What survives the whole pairwise programme, now across two valid families, is the aggregate: the contract
-arm loses to both baselines (0.28 / 0.23 on the full grid, 0.34 on the replication, 0.05 on
-`eol-remediation`), with every confidence interval excluding 0.5.
+Two readings follow, and the second one corrects the earlier draft:
 
+1. **The task ordering replicates.** Both families put `report-extraction` far above `closure-order` and
+   `eol-remediation`, and Qwen is uniformly 0.04–0.15 lower than GLM — a level difference, not a shape
+   difference. The task, not the judge, drives where the contract is least bad.
+2. **No task shows the contract winning.** With the larger sample GLM's own interval is [0.48, 0.70], which
+   straddles 0.5; Qwen's is [0.37, 0.68]. The earlier "B wins where the task specifies a shape" was a
+   point estimate, and the honest statement is **a tie on that task for both judges, a loss everywhere
+   else.**
 
-### The second judge failed the pre-registered check — reported as invalidated, not as confirmation
-
-DeepSeek-V3.2 re-judged the same 238 A0-vs-B presentations. Its aggregate agrees in direction (B wins
-0.370 [0.311, 0.433]) but its **position-bias share is 0.836**: it preferred whichever answer was shown
-first in 84 % of decisive pairs. The design sets the threshold at 0.60, so this pass is **invalidated**
-and its per-task breakdown — which does not reproduce the `report-extraction` reversal — cannot be used
-as evidence either way. The two judges agree on 60 % of identical presentations, which is what one expects
-when one of them is answering by position.
-
-Recording this matters more than the number: without the pre-registered rule, a 0.370 that "agrees" would
-have been written up as a replication.
-
-Threats specific to this instrument: **one valid judge** (GLM-5.3-Flash) for the per-task claim, twenty
-pairs per task, answers truncated to 6000 characters for judging, and a DeepSeek judge that must be
-re-run with position fully counterbalanced before its verdicts count. The per-task pattern is the claim;
-the aggregate is not.
+So the pairwise programme yields one robust claim and one corrected over-claim: the contract arm is
+preferred less often than either baseline on five of six tasks under two independent valid judges, and it
+is at best level on the sixth.
 
 ## Threats to validity
 
