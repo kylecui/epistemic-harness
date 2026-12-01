@@ -156,6 +156,18 @@ So the pairwise programme yields one robust claim and one corrected over-claim: 
 preferred less often than either baseline on five of six tasks under two independent valid judges, and it
 is at best level on the sixth.
 
+### The `report-extraction` question, settled at 72 pairs
+
+The 0.59 that looked like the one place the contract might win was twenty pairs. Re-running the same
+comparison on 72 matched pairs (144 presentations, position bias 0.52, valid) gives **B 0.465
+[0.386, 0.547]** — a point estimate *below* 0.5 with an interval that spans it. The earlier figure was
+small-sample noise, and the replication on three other tasks plus this one now agree: **no task shows the
+contract winning with an interval excluding 0.5.**
+
+That also removes the last excuse for a conditional headline. The honest summary of the pairwise programme
+is one sentence: under two independent valid judges, the contract arm is *preferred less often* than both
+baselines on five of six tasks, and indistinguishable from the baseline on the sixth.
+
 ## Threats to validity
 
 1. **Same-family judging.** The primary judge shares a family with the subject; the cross-family judge
