@@ -221,7 +221,6 @@ the published dataset is unchanged.
 
 
 ## Threats to validity
-## Threats to validity
 
 1. **Same-family judging.** The primary judge shares a family with the subject; the cross-family judge
    exists because of that and shows how much the choice matters.
