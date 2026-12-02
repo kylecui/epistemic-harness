@@ -164,8 +164,12 @@ comparison on 72 matched pairs (144 presentations, position bias 0.52, valid) gi
 small-sample noise, and the replication on three other tasks plus this one now agree: **no task shows the
 contract winning with an interval excluding 0.5.**
 
-That also removes the last excuse for a conditional headline. The honest summary of the pairwise programme
-is one sentence: under two independent valid judges, the contract arm is *preferred less often* than both
+The cross-family check on the same 72 pairs agrees: Qwen3.8 gives **0.493 [0.410, 0.576]** at position
+bias 0.56 (valid). Two families, two intervals, both spanning 0.5 and both centred at or below it, with
+medians of 3805 and 2885 characters for the two arms — longer answers, no preference gain.
+
+That removes the last excuse for a conditional headline. The honest summary of the pairwise programme is
+one sentence: under two independent valid judges, the contract arm is *preferred less often* than both
 baselines on five of six tasks, and indistinguishable from the baseline on the sixth.
 
 ## Threats to validity
