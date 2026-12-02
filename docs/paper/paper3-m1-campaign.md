@@ -213,6 +213,12 @@ even when a regex block is present (`tests/test_output_contract.py`, four tests,
 exactly one task declares `schema`). Historical records predate the field and fall back to `schema`, so the
 numbers in this paper stay reproducible; new runs carry the declaration.
 
+Verified in a live run rather than only in tests: five fresh samples of each kind, both cells carrying a
+regex block. The prose task (`traceback-triage`) scored `None` on all five; the schema task
+(`report-extraction`) scored `True, True, True, False, True`. The campaign cells were restored afterwards, so
+the published dataset is unchanged.
+
+
 
 ## Threats to validity
 ## Threats to validity
