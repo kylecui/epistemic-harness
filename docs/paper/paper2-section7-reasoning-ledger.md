@@ -53,6 +53,35 @@ Duplicate `record_id` is rejected too, so the ledger cannot be rewritten by repl
 * It assumes a single monotonic clock per ledger. Two machines writing with skewed clocks would produce
   spurious violations; the campaign and the orchestration plane run in one container today.
 
+## What the stored claims actually show (first measurement, 2026-12-02)
+
+The closure rule had unit tests and no measurement. Running it over the harness's own claim store
+(`knowledge/l5_store/2026-11.jsonl`, 114 decodable claims, 243 cited references) gives three findings, none
+of which required a new model call (`python experiments/ledger_closure.py`):
+
+| Reference layer | References | Unknown id | Forward reference |
+|---|---|---|---|
+| L1 axioms | 55 | 0 | 0 |
+| L2 evidence | 6 | 0 | 0 |
+| L3 heuristics | 91 | 0 | 0 |
+| **L4 intent / constraints** | **81** | **81** | 0 |
+| L5 claims | 10 | 1 | **4** |
+
+1. **The evidence base is intact.** All 152 L1–L3 citations resolve. Whatever is wrong with these claims, it
+   is not invented support.
+2. **The rule cannot be satisfied for intent-dependent claims.** 81 of 243 references point at L4 — goals and
+   resource constraints — and **not one of them is registered anywhere**. Under the ledger's own rule
+   ("not registered" is a rejection), 58 % of stored claims would be refused for citing a constraint the
+   harness never recorded. The closure check is therefore complete for evidence and *vacuous* for intent,
+   which is the opposite of what the design intended: L4 was supposed to be the layer that is registered
+   from the user's own statement.
+3. **Four genuine information-flow violations exist.** Four claims cite another claim dated at or after
+   their own `created_at` — the pattern the check exists to catch.
+
+**Store integrity is worse than the rule.** Seven chunks of the store do not decode, and the file is written
+as multi-line JSON rather than one record per line, so any line-oriented reader sees fragments. An
+append-only ledger whose records can be split is not append-only in the sense the rule assumes.
+
 ## Evidence in this repository
 
 * `tests/test_reasoning_ledger.py` — closure rejection (forward reference, unknown reference, duplicate
