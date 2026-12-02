@@ -207,6 +207,13 @@ task asked for" rather than "compliant with the one shape we happen to enforce".
 consequence of the measurement, not a hypothesis: on five of six tasks the schema cost preference and bought
 nothing, and on the sixth it bought compliance and cost preference.
 
+It is implemented, not proposed: `experiments/fixtures/tasks.yaml` declares `output_contract` for every
+task, `runner.py` records it on each sample, and `judge.mechanical_check()` returns `None` for a prose task
+even when a regex block is present (`tests/test_output_contract.py`, four tests, including the guard that
+exactly one task declares `schema`). Historical records predate the field and fall back to `schema`, so the
+numbers in this paper stay reproducible; new runs carry the declaration.
+
+
 ## Threats to validity
 ## Threats to validity
 
