@@ -171,6 +171,43 @@ That closes the loop with the two other measurements. The contract buys a **mach
 which answer better satisfies the task, prefer the prose. Length is not the cause (longer answers lose),
 structure is — and the arms differ in structure by design, not by accident.
 
+## The trade-off, stated as a comparison
+
+Every measurement in this paper lands on the same axis: the contract trades one consumer's needs for
+another's. Putting them side by side is the honest summary, and it is also the design guidance.
+
+| Metric | Baseline (A0) | Contract (B) | Who benefits |
+|---|---|---|---|
+| Mechanical/schema compliance (`report-extraction`) | 1–2 / 20 | **17–20 / 20** | a parser |
+| Blind pairwise preference, 6 tasks | **0.79–0.86 win rate** | 0.14–0.21 | a reader |
+| `report-extraction`, 72 pairs | 0.55 / 0.50 | 0.45 / 0.50 | neither (tie) |
+| Markdown structure present | 67–72 % | 0–1 % | a reader |
+| Median answer length | 2.9–3.1k chars | 3.8k chars | neither (longer loses) |
+| Fixed per-call latency | 8–9 s | 18–29 s | — (a cost both pay, unequally) |
+
+Read as a whole, the table says the contract is a **serialization choice, not a quality upgrade**. It
+converts an answer into a document a downstream tool can parse, and in doing so removes the prose a human
+reads. Neither column is "better" in the abstract; the task decides.
+
+### What the harness should do with that
+
+The campaign applied one interim contract to six tasks, including five where nothing consumed the schema.
+The data says that is the wrong default. The actionable change is a per-task declaration:
+
+```yaml
+tasks:
+  report-extraction:
+    output_contract: schema      # a tool parses the answer; schema compliance is the outcome that matters
+  traceback-triage:
+    output_contract: prose       # a human reads the diagnosis; prose wins 0.85 vs 0.18
+```
+
+with the mechanical check keyed to the declared contract, so "compliance" means "compliant with what this
+task asked for" rather than "compliant with the one shape we happen to enforce". That change is a direct
+consequence of the measurement, not a hypothesis: on five of six tasks the schema cost preference and bought
+nothing, and on the sixth it bought compliance and cost preference.
+
+## Threats to validity
 ## Threats to validity
 
 1. **Same-family judging.** The primary judge shares a family with the subject; the cross-family judge
