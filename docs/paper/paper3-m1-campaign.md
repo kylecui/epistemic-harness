@@ -150,6 +150,27 @@ contract still loses on the subset where its answer is the shorter one. So the p
 contract's content or style, not against its length — and on `report-extraction`, where length is neutral
 (0.51–0.60, intervals spanning 0.5), the arms tie.
 
+### It is not the length — it is that the contract stops writing prose
+
+The style check makes the mechanism visible. Counting features per arm over the 180 and 171 answers:
+
+| feature | A0 (baseline) | B (contract) |
+|---|---|---|
+| markdown headings | 67 % | **0 %** |
+| bullet lists | 72 % | **1 %** |
+| numbered lists | 63 % | 0 % |
+| tables | 12 % | 0 % |
+| code fences | 19 % | 19 % |
+
+The contract arm does not write prose at all: its answers are a `subagent-report/v1` JSON document. On
+discordant pairs — where exactly one side carries a feature — the side with headings wins 0.67
+[0.53, 0.80] and the side with bullets 0.71 [0.57, 0.82], and those sides are almost always the baseline.
+
+That closes the loop with the two other measurements. The contract buys a **machine-checkable shape**
+(mechanical pass 1–2/20 → 17–20/20) and pays for it in **human-readable presentation**: the judges, asked
+which answer better satisfies the task, prefer the prose. Length is not the cause (longer answers lose),
+structure is — and the arms differ in structure by design, not by accident.
+
 ## Threats to validity
 
 1. **Same-family judging.** The primary judge shares a family with the subject; the cross-family judge
