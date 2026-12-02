@@ -133,6 +133,23 @@ Three things change relative to the earlier tables, all in the same direction:
    original 20 pairs the same estimator gave 0.625 [0.386, 0.815] — a good illustration of why the small
    sample looked like a win.
 
+### Is it a length artefact? No — and the check runs the other way
+
+The contract's answers are ~1.3× longer, so a reviewer's first objection is that the judges simply reward
+verbosity and the contract loses for some unrelated reason. Two measurements on consistent pairs settle it:
+
+| cell | longer answer wins | contract wins where it is the SHORTER answer |
+|---|---|---|
+| A0 vs B, GLM, 6 tasks | **0.32** [0.23, 0.43] | 0.30 (n=23) [0.16, 0.51] |
+| A0 vs B, Qwen, 6 tasks | **0.28** [0.20, 0.38] | 0.22 (n=23) [0.10, 0.42] |
+| `report-extraction`, GLM, 72 pairs | 0.51 [0.38, 0.64] | 0.45 (n=33) [0.30, 0.62] |
+| `report-extraction`, Qwen, 72 pairs | 0.60 [0.46, 0.73] | 0.42 (n=33) [0.27, 0.59] |
+
+Longer answers are preferred **less** often, not more (0.28–0.32 where the effect is largest), and the
+contract still loses on the subset where its answer is the shorter one. So the preference is against the
+contract's content or style, not against its length — and on `report-extraction`, where length is neutral
+(0.51–0.60, intervals spanning 0.5), the arms tie.
+
 ## Threats to validity
 
 1. **Same-family judging.** The primary judge shares a family with the subject; the cross-family judge
